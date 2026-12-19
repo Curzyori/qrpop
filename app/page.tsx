@@ -31,7 +31,8 @@ export default function Home() {
       const res = await fetch("/api/qr", { method: "POST", body: JSON.stringify({ url: input }) });
       const data = await res.json().catch(() => ({}));
       if (res.status === 429) throw new Error("Terlalu banyak permintaan. Tunggu satu menit, lalu coba lagi.");
-      if (!res.ok) throw new Error("Link tidak valid. Pakai link lengkap yang diawali https:// atau http://.");
+      if (res.status === 400) throw new Error("Link tidak valid. Pakai link lengkap yang diawali https:// atau http://.");
+      if (!res.ok) throw new Error("Server sedang bermasalah, QR belum bisa dibuat. Coba lagi beberapa menit lagi.");
       setResult(data);
       setPng(await QRCode.toDataURL(data.short, { width: 480, margin: 2, color: { dark: "#161616", light: "#ffffff" } }));
     } catch (err) {
