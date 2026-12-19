@@ -38,7 +38,7 @@ npm test
 ## Deploy on Vercel
 
 1. Import this repo in Vercel and name the project `qrpop`.
-2. Add Upstash Redis from the Vercel Marketplace. It sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`, which the app reads automatically.
+2. Add Upstash Redis from the Vercel Marketplace. The app reads `QRPOP_KV_REST_API_URL` / `QRPOP_KV_REST_API_TOKEN` (integration prefix `QRPOP`), or the unprefixed `KV_REST_API_*` names.
 3. Deploy.
 
 Design tokens and rules live in [DESIGN.md](DESIGN.md).
